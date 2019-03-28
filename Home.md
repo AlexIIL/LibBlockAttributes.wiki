@@ -3,8 +3,8 @@ This is a library mod for the [Fabric](https://fabricmc.net/) API, based around 
 This project has 3 major concepts:
 
  - [Attributes](Attributes)
- - [Item Inventory Management](Fluid-Inv-Management)
- - [Fluid Inventory Management](Item-Inv-Management)
+ - [Item Inventory Management](Item-Inv-Management)
+ - [Fluid Inventory Management](Fluid-Inv-Management)
 
 # Usage
 
