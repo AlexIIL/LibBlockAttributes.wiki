@@ -17,10 +17,11 @@ The core API's are:
 
 (*Is an attribute by default)
 
-In addition there are two utility classes:
+In addition there are three utility classes:
 
 - FluidAttributes (containing all of the fluid attributes mentioned above)
 - FluidVolumeUtil (containing general methods around FluidVulume instances that were needed to create this API).
+- FluidWorldUtil (containing methods to obtain a `FluidVolume` instance from a world).
 
 The "impl" subpackage is also for public use, and it contains a lot of concrete implementations for the core API's.
 
