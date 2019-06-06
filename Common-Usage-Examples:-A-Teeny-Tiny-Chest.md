@@ -1,5 +1,7 @@
 # Making a Teeny Tiny Chest
 
+(NOTE: 2019/06/05 | Look over the above and ensure it still makes sense!)
+
 Let's say you want to make a mod, that includes a single block: A teeny-tiny chest. It's like a chest, but only has 15 slots rather than 27.
 
 So, the basics would probably look something like this:
@@ -259,5 +261,3 @@ Whew, that's a lot of code *just* to display a GUI! Now the only thing left to d
     return super.activate(state, world, pos, player, hand, hitResult);
   }
 ```
-
-(TODO: Look over the above and ensure it still makes sense!)
