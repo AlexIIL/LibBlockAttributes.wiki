@@ -61,7 +61,7 @@ Which is a good start, but we don't actually store anything yet - so let's get L
 ```
 So now it's a chest that can store items!
 
-Unfortunatly there's still a lot we need to do - like ensure that the inventory saves and loads properly! Otherwise it would be a slower trashcan.
+Unfortunately there's still a lot we need to do - like ensure that the inventory saves and loads properly! Otherwise it would be a slower trashcan.
 
 ```java
   // Also added to TeenyTinyChestBlockEntity
@@ -80,11 +80,11 @@ Unfortunatly there's still a lot we need to do - like ensure that the inventory 
     inventory.fromTag(tag.getCompound("inventory"));
   }
 ```
-So now it will at least work properly. However it's missing one important aspect: automation! And a GUI. But we'll do the gui a bit later.
+So now it will at least work properly, but it's missing one important aspect: automation! And a GUI. But we'll do the gui a bit later.
 
 Adding this to the block class will let pipes, hoppers, and other machines insert and extract items with the inventory:
 ```java
-public class TeenyTinyChestBlock extends Block implemements AttributeProvider {
+public class TeenyTinyChestBlock extends Block implemements BlockEntityProvider, AttributeProvider, InventoryProvider {
 
   @Override
   public void addAllAttributes(
@@ -98,6 +98,21 @@ public class TeenyTinyChestBlock extends Block implemements AttributeProvider {
       ((TeenyTinyChestBlockEntity) be).inventory
         .offerSelfAsAttribute(to, null, null);
     }
+  }
+
+  @Override
+  public SidedInventory getInventory(BlockState state, World world BlockPos pos) {
+    BlockEntity be = world.getBlockEntity(pos);
+    if (be instanceof TeenyTinyChestBlockEntity) {
+      FixedItemInv inv = ((TeenyTinyChestBlockEntity) be).inventory;
+      return new SidedInventoryFixedWrapper(inv) {
+        @Override
+        public boolean canPlayerUseInv(PlayerEntity player) {
+          return world.getBlockEntity(pos) == be && player.squaredDistanceTo(new Vec3d(pos)) < 8 * 8;
+        }
+      };
+    }
+    return null;
   }
 ```
 
