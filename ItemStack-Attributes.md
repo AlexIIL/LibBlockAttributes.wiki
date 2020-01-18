@@ -1,4 +1,4 @@
-A small example, for storing an unknown thing called "fmc"
+A small example, for storing an int-based value called "fmc".
 
 ```java
 interface FmcStorage {
