@@ -9,6 +9,7 @@ interface FmcStorage {
 
     // I'm leaving off insert for simplicities sake
 }
+public static final Attribute<FmcStorage> ATTRIBUTE = Attributes.create(FmcStorage.class);
 class FmcItemBasedStorage implements FmcStorage {
     final Reference<ItemStack> stackRef;
     final LimitedConsumer<ItemStack> excess;
@@ -74,4 +75,21 @@ class FmcItemBasedStorage implements FmcStorage {
         }
     }
 }
+```
+
+You could then call this in a method like `Item.onUse` with something like this:
+
+```java
+onUse(PlayerEntity player, Hand hand) {
+    Reference<ItemStack> ref = ItemInvUtil.referenceHand(player, hand);
+    LimitedConsumer<ItemStack> excess = LimitedConsumer.fromConsumer(ItemInvUtil.createPlayerInsertable(player));
+    FmcStorage storage = ATTRIBUTE.get(ref, excess);
+    if (storage != null) {
+        int extracted = storage.extract(1);
+        if (extracted > 0) {
+            doSomethingMagical();
+        }
+    }
+}
+
 ```
