@@ -80,16 +80,20 @@ class FmcItemBasedStorage implements FmcStorage {
 You could then call this in a method like `Item.onUse` with something like this:
 
 ```java
-onUse(PlayerEntity player, Hand hand) {
+@Override
+ActionResult onUse(PlayerEntity player, Hand hand) {
     Reference<ItemStack> ref = ItemInvUtil.referenceHand(player, hand);
     LimitedConsumer<ItemStack> excess = LimitedConsumer.fromConsumer(ItemInvUtil.createPlayerInsertable(player));
     FmcStorage storage = ATTRIBUTE.get(ref, excess);
     if (storage != null) {
+        // A real item would probably have a "simulated" extract before the real extraction
         int extracted = storage.extract(1);
         if (extracted > 0) {
             doSomethingMagical();
+            return ActionResult.SUCCESS;
         }
     }
+    return ActionResult.PASS;
 }
 
 ```
