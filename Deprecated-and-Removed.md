@@ -1,9 +1,17 @@
 #### Contents
+- [Deprecated in 0.1.x](#deprecated-in-01x)
 - [Deprecated in 0.4.x](#deprecated-in-04x)
 - [Deprecated in 0.5.x](#deprecated-in-05x)
 - [Deprecated in 0.6.x](#deprecated-in-06x)
 - [Deprecated in 0.7.x](#deprecated-in-07x)
 - [Deprecated in 0.8.x](#deprecated-in-08x)
+
+## Deprecated in 0.1.x
+None of these have been removed yet.
+
+Name & Link | Replacement
+-|-
+[FluidVolume.areFullyEqual()](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/volume/FluidVolume.java#L406-L410) | Replace with a normal "Objects.equals()" check.
 
 ## Deprecated in 0.4.x
 None of these have been removed yet.
