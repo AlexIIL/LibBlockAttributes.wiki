@@ -1,7 +1,9 @@
 #### Contents
 [Deprecated in 0.4.x](#dep4)
 [Deprecated in 0.5.x](#dep5)
-[Deprecated in 0.5.x](#dep5)
+[Deprecated in 0.6.x](#dep6)
+[Deprecated in 0.7.x](#dep7)
+[Deprecated in 0.8.x](#dep8)
 
 <a name="dep4"/>
 ## Deprecated in 0.4.x, not yet removed
@@ -20,3 +22,25 @@ SimpleFixedFluidInvExtractable | [(The whole class)](https://github.com/AlexIIL/
 
 Class | Name | Replacement
 ------|------|-------
+todo | todo | todo
+
+<a name="dep6"/>
+## Deprecated in 0.6.x, not yet removed
+
+Class | Name | Replacement
+------|------|-------
+todo | todo | todo
+
+<a name="dep7"/>
+## Deprecated in 0.7.x, not yet removed
+
+Class | Name | Replacement
+------|------|-------
+todo | todo | todo
+
+<a name="dep8"/>
+## Deprecated in 0.8.x, not yet removed
+
+Class | Name | Replacement
+------|------|-------
+todo | todo | todo
