@@ -22,6 +22,11 @@ None of these have been removed yet.
 
 Name & Link | Replacement
 -|-
+[Attribute.appendCustomAdder()](todo) | It's been renamed to appendBlockAdder
+new [Attribute(Class, CustomAttributeAdder)](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
+new [DefaultedAttribute(Class, T, CustomAttributeAdder](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
+todo [todo](todo) |  todo
+
 
 ## Deprecated in 0.6.x
 None of these have been removed yet.
