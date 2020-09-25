@@ -43,7 +43,6 @@ FluidVolumeUtil.createItemInventoryExtractable | This has been replaced by the i
 #### SimpleFixedItemInv
 As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from `FixedItemInvView.getInvStack(int)`, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla `Inventory` does), or `CopyingFixedItemInv` (which returns copies of the internal `ItemStack` and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>`FullFixedItemInv` if you either need exact per-slot listening or the full filtration capabilities</li> <li>` DirectFixedItemInv` if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
 
-
 ## Deprecated in 0.6.x
 These will be removed in 0.9.0.
 
@@ -51,7 +50,12 @@ Name | Replacement
 -|-
 FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
 FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
-FluidTankInteraction.amountMoved() | This is the old
+FluidTankInteraction.amountMoved() | This is the old 1620-int based system - you should use amountMoved_F instead to get the fractional amount. (Alternatively just use the fluidMoved field directly instead).
+FluidVolumeUtil.extractSingle  (int maxAmount) | This is the old 1620-int based system.
+
+#### Migrating from 1620-int based system
+
+
 
 ## Deprecated in 0.7.x
 None of these have been removed yet, nor is the removal version known.
