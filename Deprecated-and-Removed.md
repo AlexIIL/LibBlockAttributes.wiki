@@ -33,7 +33,12 @@ Name & Link | Replacement
 [Attribute.appendCustomAdder()](todo) | It's been renamed to appendBlockAdder
 new [Attribute(Class, CustomAttributeAdder)](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
 new [DefaultedAttribute(Class, T, CustomAttributeAdder](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
+[LimitedFixedItemInv.ItemSlotLimitRule.noInsertionLimits]() | Use noInsertionFilter instead as it's less confusing.
+[SimpleFixedItemInv]() | Use either FullFixedItemInv or DirectFixedItemInv. (Full reasoning below - copied from the class javadoc).
 todo [todo](todo) |  todo
+
+#### SimpleFixedItemInv
+Full explanation: As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from {@link FixedItemInvView#getInvStack(int)}, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla {@link Inventory} does), or `CopyingFixedItemInv` (which returns copies of the internal {@link ItemStack} and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>{@link FullFixedItemInv} if you either need exact per-slot listening or the full filtration capabilities</li> <li>{@link DirectFixedItemInv} if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
 
 
 ## Deprecated in 0.6.x
