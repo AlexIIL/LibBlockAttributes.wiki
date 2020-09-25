@@ -7,14 +7,14 @@
 - [Deprecated in 0.8.x](#deprecated-in-08x)
 
 ## Deprecated in 0.1.x
-None of these have been removed yet.
+These will be removed in 0.9.0.
 
 Name & Link | Replacement
 -|-
 [FluidVolume.areFullyEqual()](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/volume/FluidVolume.java#L406-L410) | Replace with a normal "Objects.equals()" check.
 
 ## Deprecated in 0.4.x
-None of these have been removed yet.
+These will be removed in 0.9.0.
 
 Name & Link | Replacement
 -|-
@@ -26,37 +26,37 @@ Name & Link | Replacement
 [SimpleFixedFluidInvExtractable](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/impl/SimpleFixedItemInvExtractable.java) | Use [GroupedItemInvFixedWrapper](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/impl/GroupedFluidInvFixedWrapper.java) instead.
 
 ## Deprecated in 0.5.x
-None of these have been removed yet.
+These will be removed in 0.9.0.
 
 Name & Link | Replacement
 -|-
 [Attribute.appendCustomAdder()](todo) | It's been renamed to appendBlockAdder
 new [Attribute(Class, CustomAttributeAdder)](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
 new [DefaultedAttribute(Class, T, CustomAttributeAdder](todo) | Call the constructor, then appendBlockAdder instead of a single constructor call.
-[LimitedFixedItemInv.ItemSlotLimitRule.noInsertionLimits]() | Use noInsertionFilter instead as it's less confusing.
-[SimpleFixedItemInv]() | Use either FullFixedItemInv or DirectFixedItemInv. (Full reasoning below - copied from the class javadoc).
-todo [todo](todo) |  todo
+[LimitedFixedItemInv.ItemSlotLimitRule.noInsertionLimits](todo) | Use noInsertionFilter instead as it's less confusing.
+[SimpleFixedItemInv](todo) | Use either FullFixedItemInv or DirectFixedItemInv. (Full reasoning below - copied from the class javadoc).
+todo [todo](todo) | todo
 
 #### SimpleFixedItemInv
-Full explanation: As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from `FixedItemInvView.getInvStack(int)`, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla `Inventory` does), or `CopyingFixedItemInv` (which returns copies of the internal `ItemStack` and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>`FullFixedItemInv` if you either need exact per-slot listening or the full filtration capabilities</li> <li>` DirectFixedItemInv` if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
+As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from `FixedItemInvView.getInvStack(int)`, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla `Inventory` does), or `CopyingFixedItemInv` (which returns copies of the internal `ItemStack` and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>`FullFixedItemInv` if you either need exact per-slot listening or the full filtration capabilities</li> <li>` DirectFixedItemInv` if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
 
 
 ## Deprecated in 0.6.x
-None of these have been removed yet.
+These will be removed in 0.9.0.
 
 Name & Link | Replacement
 -|-
 todo [todo](todo) |  todo
 
 ## Deprecated in 0.7.x
-None of these have been removed yet.
+None of these have been removed yet, nor is the removal version known.
 
 Name & Link | Replacement
 -|-
 todo [todo](todo) |  todo
 
 ## Deprecated in 0.8.x
-None of these have been removed yet.
+None of these have been removed yet, nor is the removal version known.
 
 Name & Link | Replacement
 -|-
