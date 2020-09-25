@@ -51,11 +51,12 @@ Name | Replacement
 FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
 FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
 FluidTankInteraction.amountMoved() | This is the old 1620-int based system - you should use amountMoved_F instead to get the fractional amount. (Alternatively just use the fluidMoved field directly instead).
-FluidVolumeUtil.extractSingle  (int maxAmount) | This is the old 1620-int based system.
 
 #### Migrating from 1620-int based system
 
+Previously LBA used 1620 (silk droplets) for measuring fluid amounts, however in 0.6.0 fractions were introduced in the class `FluidAmount`. Conversion between 1620-based systems and fractions is in the methods `FluidAmount.as1620()`and `FluidAmount.of1620()`.
 
+A large number of methods used to take and return ints for fluid amounts, and all of them have an equivilent fraction-based method as well. In cases were the new method only returned a FluidAmount (and so is not allowed) it will of had `_F` appended to the name. In 0.9.0 all of the int-based methods will have their parameters replaced with FluidAmount, but the `_F` methods will be deprecated for removal in 0.10.0.
 
 ## Deprecated in 0.7.x
 None of these have been removed yet, nor is the removal version known.
