@@ -28,7 +28,7 @@ Name & Link | Replacement
 ## Deprecated in 0.5.x
 These will be removed in 0.9.0.
 
-Name & Link | Replacement
+Name | Replacement
 -|-
 Attribute.appendCustomAdder() | It's been renamed to appendBlockAdder
 new Attribute(Class, CustomAttributeAdder) | Call the constructor, then appendBlockAdder instead of a single constructor call.
@@ -37,7 +37,9 @@ LimitedFixedItemInv.ItemSlotLimitRule.noInsertionLimits | Use noInsertionFilter 
 SimpleFixedItemInv | Use either FullFixedItemInv or DirectFixedItemInv. (Full reasoning below - copied from the class javadoc).
 DirectFixedItemInv.get(int) | This is unnecessary, as getInvStack (the interface method) no longer performs a copy.
 DirectFixedItemInv.set(int, ItemStack) | This is unnecessary, as setInvStack (the interface method) no longer performs a copy.
-FluidVolumeUtil.createItemInventoryInsertable | This has been replaced by the 
+FluidVolumeUtil.createItemInventoryInsertable | This has been replaced by the item-attribute system - just inline the method to use the new system.
+FluidVolumeUtil.createItemInventoryExtractable | This has been replaced by the item-attribute system - just inline the method to use the new system.
+FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
 
 #### SimpleFixedItemInv
 As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from `FixedItemInvView.getInvStack(int)`, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla `Inventory` does), or `CopyingFixedItemInv` (which returns copies of the internal `ItemStack` and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>`FullFixedItemInv` if you either need exact per-slot listening or the full filtration capabilities</li> <li>` DirectFixedItemInv` if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
@@ -46,20 +48,20 @@ As of LBA 0.5.0 there's been a large change to how inventories work to be much c
 ## Deprecated in 0.6.x
 These will be removed in 0.9.0.
 
-Name & Link | Replacement
+Name | Replacement
 -|-
 todo [todo](todo) |  todo
 
 ## Deprecated in 0.7.x
 None of these have been removed yet, nor is the removal version known.
 
-Name & Link | Replacement
+Name | Replacement
 -|-
 todo [todo](todo) |  todo
 
 ## Deprecated in 0.8.x
 None of these have been removed yet, nor is the removal version known.
 
-Name & Link | Replacement
+Name | Replacement
 -|-
 todo [todo](todo) |  todo
