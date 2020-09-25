@@ -2,6 +2,7 @@
 - [Deprecated in 0.1.x](#deprecated-in-01x)
 - [Deprecated in 0.4.x](#deprecated-in-04x)
 - [Deprecated in 0.5.x](#deprecated-in-05x)
+    - [SimpleFixedItemInv](#simplefixedmteminv)
 - [Deprecated in 0.6.x](#deprecated-in-06x)
     - [Migrating from the 1620-int based system](#migrating-from-1620-int-based-system)
 - [Deprecated in 0.7.x](#deprecated-in-07x)
