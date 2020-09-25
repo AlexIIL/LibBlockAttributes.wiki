@@ -56,7 +56,7 @@ FluidTankInteraction.amountMoved() | This is the old 1620-int based system - you
 
 #### Migrating from 1620-int based system
 
-Previously LBA used 1620 (silk droplets) for measuring fluid amounts, however in 0.6.0 fractions were introduced in the class `FluidAmount`. Conversion between 1620-based systems and fractions is in the methods `FluidAmount.as1620()`and `FluidAmount.of1620()`.
+Previously LBA used 1620 (silk droplets) as a fixed denimonator for measuring fluid amounts, however in 0.6.0 fractions were introduced in the class `FluidAmount`. Conversion between 1620-based systems and fractions is in the methods `FluidAmount.as1620()`and `FluidAmount.of1620()`.
 
 A large number of methods used to take and return ints for fluid amounts, and all of them have an equivilent fraction-based method as well. In cases were the new method only returned a FluidAmount (and so is not allowed) it will of had `_F` appended to the name. In 0.9.0 all of the int-based methods will have their parameters replaced with FluidAmount, but the `_F` methods will be deprecated for removal in 0.10.0.
 
