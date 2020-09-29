@@ -52,7 +52,7 @@ Name | Replacement
 -|-
 FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
 FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
-FluidTankInteraction.amountMoved() | This is the old 1620-int based system - you should use amountMoved_F instead to get the fractional amount. (Alternatively just use the fluidMoved field directly instead).
+int amount* | FluidAmount* (See below for details)
 
 #### Migrating from 1620-int based system
 
