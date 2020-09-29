@@ -50,12 +50,15 @@ These will be removed in 0.9.0.
 
 Name | Replacement
 -|-
-FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
-FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
 ItemInvUtil.createPlayerInsertable | Moved to PlayerInvUtil.createPlayerInsertable
 ItemInvUtil.referenceHand | Moved to PlayerInvUtil.referenceHand
 ItemInvUtil.referenceGuiCursor | Moved to PlayerInvUtil.referenceGuiCursor
 ItemInvUtil.insertItemIntoPlayerInventory | Moved to PlayerInvUtil.insertItemIntoPlayerInventory
+FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
+FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
+FluidVolumeRenderer.renderSimpleFluid() | Use the version that takes two Sprite arguments - as it chooses which one to use based on the FluidRenderFace.flowing field.
+ImplicitVanillaFluidVolumeRenderer (the whole class) | Use DefaultFluidVolumeRenderer instead, as it already does everything.
+
 int amount* | FluidAmount* (See below for details)
 
 #### Migrating from 1620-int based system
