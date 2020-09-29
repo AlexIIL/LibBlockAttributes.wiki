@@ -52,6 +52,10 @@ Name | Replacement
 -|-
 FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInvUtil - just inline all of them to use the new class.
 FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
+ItemInvUtil.createPlayerInsertable | Moved to PlayerInvUtil.createPlayerInsertable
+ItemInvUtil.referenceHand | Moved to PlayerInvUtil.referenceHand
+ItemInvUtil.referenceGuiCursor | Moved to PlayerInvUtil.referenceGuiCursor
+ItemInvUtil.insertItemIntoPlayerInventory | Moved to PlayerInvUtil.insertItemIntoPlayerInventory
 int amount* | FluidAmount* (See below for details)
 
 #### Migrating from 1620-int based system
