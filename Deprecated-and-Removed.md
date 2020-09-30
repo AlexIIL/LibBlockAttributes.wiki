@@ -70,16 +70,20 @@ Previously LBA used 1620 (silk droplets) as a fixed denimonator for measuring fl
 A large number of methods used to take and return ints for fluid amounts, and all of them have an equivilent fraction-based method as well. In cases were the new method only returned a FluidAmount (and so is not allowed) it will of had `_F` appended to the name. In 0.9.0 all of the int-based methods will have their parameters replaced with FluidAmount, but the `_F` methods will be deprecated, and removed in 0.10.0.
 
 ## Deprecated in 0.7.x
-None of these have been removed yet, nor is the removal version known.
+These will be removed in 0.9.0.
 
 Name | Replacement
 FluidVolume.merge0 | Override FluidVolume.mergeInternal instead, as then every method shares the FluidMergeResult.
 FluidVolume.getTooltipText | Replaced by the more general `getFullTooltip()` method (and related methods).
-todo [todo](todo) |  todo
 
 ## Deprecated in 0.8.x
 None of these have been removed yet, nor is the removal version known.
 
 Name | Replacement
--|-
+ItemInvUtil.insertSingle | Moved to FixedItemInv.insertStack (inline the method)
+ItemInvUtil.extractSingle | Moved to FixedItemInv.extractStack (inline the method)
+ConstantItemFilter.ANYTHING_EXCEPT_EMPTY | ConstantItemFilter.ANYTHING (empty stack checking has been removed from filters to make a lot of things easier)
+ConstantItemFilter.ONLY_EMPTY | ConstantItemFilter.NOTHING (see above)
+ConstantItemFilter.of(boolea, boolean) | both arguments have been merged (see above)
+
 todo [todo](todo) |  todo
