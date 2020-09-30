@@ -74,7 +74,7 @@ These will be removed in 0.9.0.
 
 Name | Replacement
 -|-
-FluidVolume.merge0 | Override FluidVolume.mergeInternal instead, as then every method shares the FluidMergeResult.
+FluidVolume.merge0() (merge-zero) | Override FluidVolume.mergeInternal instead, as then every method shares the FluidMergeResult.
 FluidVolume.getTooltipText | Replaced by the more general `getFullTooltip()` method (and related methods).
 
 ## Deprecated in 0.8.x
