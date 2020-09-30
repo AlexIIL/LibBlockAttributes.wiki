@@ -73,6 +73,7 @@ A large number of methods used to take and return ints for fluid amounts, and al
 These will be removed in 0.9.0.
 
 Name | Replacement
+-|-
 FluidVolume.merge0 | Override FluidVolume.mergeInternal instead, as then every method shares the FluidMergeResult.
 FluidVolume.getTooltipText | Replaced by the more general `getFullTooltip()` method (and related methods).
 
@@ -80,6 +81,7 @@ FluidVolume.getTooltipText | Replaced by the more general `getFullTooltip()` met
 None of these have been removed yet, nor is the removal version known.
 
 Name | Replacement
+-|-
 ItemInvUtil.insertSingle | Moved to FixedItemInv.insertStack (inline the method)
 ItemInvUtil.extractSingle | Moved to FixedItemInv.extractStack (inline the method)
 ConstantItemFilter.ANYTHING_EXCEPT_EMPTY | ConstantItemFilter.ANYTHING (empty stack checking has been removed from filters to make a lot of things easier)
