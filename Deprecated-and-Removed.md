@@ -84,6 +84,14 @@ ItemInvUtil.insertSingle | Moved to FixedItemInv.insertStack (inline the method)
 ItemInvUtil.extractSingle | Moved to FixedItemInv.extractStack (inline the method)
 ConstantItemFilter.ANYTHING_EXCEPT_EMPTY | ConstantItemFilter.ANYTHING (empty stack checking has been removed from filters to make a lot of things easier)
 ConstantItemFilter.ONLY_EMPTY | ConstantItemFilter.NOTHING (see above)
-ConstantItemFilter.of(boolea, boolean) | both arguments have been merged (see above)
+ConstantItemFilter.of(boolean, boolean) | both arguments have been merged (see above)
+FluidAmount.MIN_VALUE | MIN_BUCKETS is highly recommended instead, but if you must use the minimum possible then you can use ABSOLUTE_MINIMUM
+FluidAmount.MAX_VALUE | MAX_BUCKETS is highly recommended instead, but if you must use the maximum possible then you can use ABSOLUTE_MAXIMUM
+new FluidAmount(long whole) | FluidAmount.ofWhole
+IBucketItem | see FluidContainerRegistry for more details
+new BiomeSourcedFluidKey(FluidKeyBuilder) | new BiomeSourcedFluidKey(ColouredFluidKeyBuilder)
+FluidVolumeUtil.insertSingle | FixedFluidInv.insertFluid
+FluidVolumeUtil.extractSingle | FixedFluidInv.extractFluid
+LimitedFixedFluidInv.noInsertionLimits | LimitedFixedFluidInv.noInsertionFilter
 
 todo [todo](todo) |  todo
