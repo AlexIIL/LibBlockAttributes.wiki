@@ -58,7 +58,9 @@ FluidVolumeUtil.interactWith* | These 13 methods have all been moved to FluidInv
 FluidTankInteraction.fromTank/intoTank | There's 2 new arguments for the constructor: both ItemContainerStatus, which inform the caller if the interaction even tested the ItemStack for validity.
 FluidVolumeRenderer.renderSimpleFluid() | Use the version that takes two Sprite arguments - as it chooses which one to use based on the FluidRenderFace.flowing field.
 ImplicitVanillaFluidVolumeRenderer (the whole class) | Use DefaultFluidVolumeRenderer instead, as it already does everything.
-
+NormalFluidKey (the whole class) | This used to mean that this stored a minecraft Fluid, but that's no longer accurate. Instead raw/minecraft fluid access should be via FluidKey.getRawFluid()
+NormalFluidVolume (the whole class) | SimpleFluidVolume (see NormalFluidKey above)
+FluidInvAmountChangeListener | FluidInvAmountChangeListener_F
 int amount* | FluidAmount* (See below for details)
 
 #### Migrating from 1620-int based system
@@ -71,7 +73,8 @@ A large number of methods used to take and return ints for fluid amounts, and al
 None of these have been removed yet, nor is the removal version known.
 
 Name | Replacement
--|-
+FluidVolume.merge0 | Override FluidVolume.mergeInternal instead, as then every method shares the FluidMergeResult.
+FluidVolume.getTooltipText | Replaced by the more general `getFullTooltip()` method (and related methods).
 todo [todo](todo) |  todo
 
 ## Deprecated in 0.8.x
