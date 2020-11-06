@@ -90,7 +90,6 @@ ConstantItemFilter.of(boolean, boolean) | both arguments have been merged (see a
 FluidAmount.MIN_VALUE | MIN_BUCKETS is highly recommended instead, but if you must use the minimum possible then you can use ABSOLUTE_MINIMUM
 FluidAmount.MAX_VALUE | MAX_BUCKETS is highly recommended instead, but if you must use the maximum possible then you can use ABSOLUTE_MAXIMUM
 new FluidAmount(long whole) | FluidAmount.ofWhole
-IBucketItem | see FluidContainerRegistry for more details
 new BiomeSourcedFluidKey(FluidKeyBuilder) | new BiomeSourcedFluidKey(ColouredFluidKeyBuilder)
 FluidVolumeUtil.insertSingle | FixedFluidInv.insertFluid
 FluidVolumeUtil.extractSingle | FixedFluidInv.extractFluid
