@@ -9,14 +9,14 @@
 - [Deprecated in 0.8.x](#deprecated-in-08x)
 
 ## Deprecated in 0.1.x
-These will be removed in 0.9.0.
+These will be removed in 0.10.0.
 
 Name & Link | Replacement
 -|-
 [FluidVolume.areFullyEqual()](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/volume/FluidVolume.java#L406-L410) | Replace with a normal "Objects.equals()" check.
 
 ## Deprecated in 0.4.x
-These will be removed in 0.9.0.
+These will be removed in 0.10.0.
 
 Name & Link | Replacement
 -|-
@@ -28,7 +28,7 @@ Name & Link | Replacement
 [SimpleFixedFluidInvExtractable](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/impl/SimpleFixedItemInvExtractable.java) | Use [GroupedItemInvFixedWrapper](https://github.com/AlexIIL/LibBlockAttributes/blob/0.8.x-1.16.x/src/main/java/alexiil/mc/lib/attributes/fluid/impl/GroupedFluidInvFixedWrapper.java) instead.
 
 ## Deprecated in 0.5.x
-These will be removed in 0.9.0.
+These will be removed in 0.10.0.
 
 Name | Replacement
 -|-
@@ -46,7 +46,7 @@ FluidVolumeUtil.createItemInventoryExtractable | This has been replaced by the i
 As of LBA 0.5.0 there's been a large change to how inventories work to be much closer to vanilla - inventories no longer return immutable stacks from `FixedItemInvView.getInvStack(int)`, and 2 new sub-interfaces have been created to handle the different ways of using this, either `ModifiableFixedItemInv` (which exposes a markDirty() method just like vanilla `Inventory` does), or `CopyingFixedItemInv` (which returns copies of the internal `ItemStack` and supports complete filtering and listener capabilities).<p> You should replace this class with either: <ul> <li>`FullFixedItemInv` if you either need exact per-slot listening or the full filtration capabilities</li> <li>` DirectFixedItemInv` if you'd rather use a more vanilla oriented approach of being able to directly modify items in an inventory.</li> </ul>
 
 ## Deprecated in 0.6.x
-These will be removed in 0.9.0.
+These will be removed in 0.10.0.
 
 Name | Replacement
 -|-
@@ -70,7 +70,7 @@ Previously LBA used 1620 (silk droplets) as a fixed denimonator for measuring fl
 A large number of methods used to take and return ints for fluid amounts, and all of them have an equivilent fraction-based method as well. In cases were the new method only returned a FluidAmount (and so is not allowed) it will of had `_F` appended to the name. In 0.9.0 all of the int-based methods will have their parameters replaced with FluidAmount, but the `_F` methods will be deprecated, and removed in 0.10.0.
 
 ## Deprecated in 0.7.x
-These will be removed in 0.9.0.
+These will be removed in 0.10.0.
 
 Name | Replacement
 -|-
