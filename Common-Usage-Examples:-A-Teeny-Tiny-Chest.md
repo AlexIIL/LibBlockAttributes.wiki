@@ -57,7 +57,7 @@ public class TeenyTinyChestBlockEntity extends BlockEntity {
 Which is a good start, but we don't actually store anything yet - so let's get LibBlockAttributes to manage everything. So we'll need to add this at the start of `TeenyTinyChestBlockEntity`:
 
 ```java
-  public final SimpleFixedItemInv inventory = new SimpleFixedItemInv(15);
+  public final FullFixedItemInv inventory = new FullFixedItemInv(15);
 ```
 So now it's a chest that can store items!
 
@@ -82,24 +82,9 @@ Unfortunately there's still a lot we need to do - like ensure that the inventory
 ```
 So now it will at least work properly, but it's missing one important aspect: automation! And a GUI. But we'll do the gui a bit later.
 
-Adding this to the block class will let pipes, hoppers, and other machines insert and extract items with the inventory:
+Adding this to the block and block entity classes will let pipes, hoppers, and other machines insert and extract items with the inventory:
 ```java
-public class TeenyTinyChestBlock extends Block implemements BlockEntityProvider, AttributeProvider, InventoryProvider {
-
-  @Override
-  public void addAllAttributes(
-    World world,
-    BlockPos pos,
-    BlockState state,
-    AttributeList<?> to
-  ) {
-    BlockEntity be = world.getBlockEntity(pos);
-    if (be instanceof TeenyTinyChestBlockEntity) {
-      ((TeenyTinyChestBlockEntity) be).inventory
-        .offerSelfAsAttribute(to, null, null);
-    }
-  }
-
+public class TeenyTinyChestBlock extends Block implemements BlockEntityProvider, InventoryProvider {
   @Override
   public SidedInventory getInventory(BlockState state, World world BlockPos pos) {
     BlockEntity be = world.getBlockEntity(pos);
@@ -114,6 +99,15 @@ public class TeenyTinyChestBlock extends Block implemements BlockEntityProvider,
     }
     return null;
   }
+```
+
+```java
+public class TeenyTinyChestBlockEntity extends BlockEntity implements AttributeProviderBlockEntity {
+    @Override
+    public void addAllAttributes(AttributeList<?> to) {
+        to.offer(inventory);
+    }
+}
 ```
 
 And the final bit: a GUI. Most of this is standard fabric gui behaviour, but there is one slight difference: instead of using minecraft's `Slot` class for the slots, we need to use `SlotFixedItemInv`.
