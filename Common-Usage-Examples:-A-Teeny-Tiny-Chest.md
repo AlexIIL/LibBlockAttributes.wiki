@@ -84,7 +84,7 @@ So now it will at least work properly, but it's missing one important aspect: au
 
 Adding this to the block and block entity classes will let pipes, hoppers, and other machines insert and extract items with the inventory:
 ```java
-public class TeenyTinyChestBlock extends Block implemements BlockEntityProvider, InventoryProvider {
+public class TeenyTinyChestBlock extends Block implements BlockEntityProvider, InventoryProvider {
   @Override
   public SidedInventory getInventory(BlockState state, World world BlockPos pos) {
     BlockEntity be = world.getBlockEntity(pos);
