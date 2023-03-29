@@ -10,16 +10,16 @@ This project has 3 major concepts:
 
 Currently you can use this by adding this to your build.gradle:
 
-```
+```gradle
 repositories {
     maven {
-        name = "BuildCraft"
-        url = "https://mod-buildcraft.com/maven"
+        name = "AlexIIL"
+        url = "https://maven.alexiil.uk/"
     }
 }
 
 dependencies {
-    modCompile "alexiil.mc.lib:libblockattributes:0.3.4"
+    modCompile "alexiil.mc.lib:libblockattributes-all:0.11.0"
 }
 ```
 
